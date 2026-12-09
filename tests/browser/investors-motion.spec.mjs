@@ -3,20 +3,26 @@ import { expect, test } from '@playwright/test';
 test('the header speaker plays two beats, then holds the Home lockup', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.addInitScript(() => {
-    window.speakerEvents = { animationstart: [], animationiteration: [], animationend: [] };
-    for (const event of Object.keys(window.speakerEvents)) {
-      document.addEventListener(event, e => {
-        if (e.animationName === 'speaker-kick' && e.target.closest('.site-header')) {
-          window.speakerEvents[event].push(e.target.classList[e.target.classList.length - 1]);
-        }
+    window.completedKicks = [];
+    document.addEventListener('animationend', event => {
+      if (event.animationName !== 'speaker-kick' || !event.target.closest('.site-header')) return;
+      const style = getComputedStyle(event.target);
+      window.completedKicks.push({
+        ring: [...event.target.classList].find(name => name.startsWith('cone-')),
+        iterations: Number(style.animationIterationCount),
+        elapsedBeats: event.elapsedTime / parseFloat(style.animationDuration)
       });
-    }
+    });
   });
   await page.goto('/investors/');
-  await expect.poll(() => page.evaluate(() => window.speakerEvents.animationend.length)).toBe(4);
+  await expect.poll(() => page.evaluate(() => window.completedKicks.length)).toBe(4);
   const rings = ['cone-centre', 'cone-middle', 'cone-outer', 'cone-surround'];
-  const events = await page.evaluate(() => window.speakerEvents);
-  for (const played of Object.values(events)) expect(played.sort()).toEqual(rings);
+  const kicks = await page.evaluate(() => window.completedKicks);
+  expect(kicks.map(kick => kick.ring).sort()).toEqual(rings);
+  for (const kick of kicks) {
+    expect(kick.iterations).toBe(2);
+    expect(kick.elapsedBeats).toBeCloseTo(2, 2);
+  }
   const mark = page.locator('header .brand-mark');
   // Compare the speaker itself against a fixed ground while the fog moves behind the header.
   const captureMark = () => mark.screenshot({ style: 'header.site-header { background: #101012 !important; }' });
