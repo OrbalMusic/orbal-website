@@ -1,3 +1,5 @@
+import { connectSignup } from '../../signup.js';
+
 const statements = {
   hnw: '[Prescribed statement for certified high net worth individuals (Article 48), exact wording to be supplied by Jeremy.]',
   soph: '[Prescribed statement for self-certified sophisticated investors (Article 50A), exact wording to be supplied by Jeremy.]',
@@ -24,20 +26,17 @@ gate.addEventListener('submit', event => {
   error.hidden = true;
   gate.hidden = true;
   document.querySelector('#area').hidden = false;
-  document.querySelector('#r-name').value = name.value;
   document.querySelector('#h-area').focus({preventScroll: true});
   document.querySelector('#area').scrollIntoView({block: 'start'});
 });
-request.addEventListener('submit', event => {
-  event.preventDefault();
-  const name = document.querySelector('#r-name');
-  name.value = name.value.trim();
-  if (!request.reportValidity()) return;
-  const confirmation = document.querySelector('#done');
-  confirmation.hidden = false;
-  confirmation.focus();
+gate.querySelector('[type="submit"]').disabled = false;
+const confirmation = document.querySelector('#done');
+connectSignup(request, 'investor', {
+  status: confirmation,
+  validate: () => request.reportValidity(),
+  onSaved() {
+    request.hidden = true;
+    confirmation.textContent = 'Thanks. The ORBAL team has received your request.';
+    confirmation.focus();
+  }
 });
-request.addEventListener('input', () => { document.querySelector('#done').hidden = true; });
-
-// Activate the local simulation only after both handlers are installed.
-for (const form of [gate, request]) form.querySelector('[type="submit"]').disabled = false;

@@ -10,11 +10,11 @@ The company maintains the website on the `main` branch of [OrbalMusic/orbal-webs
 
 | Page | What visitors can do | Where to edit |
 | --- | --- | --- |
-| Home · `/` | Travel through the Orb, explore Discover and Live, read about artists and venues, and try the waitlist. | [Home page](dist/index.html) |
+| Home · `/` | Travel through the Orb, explore Discover and Live, read about artists and venues, and join the waitlist. | [Home page](dist/index.html) |
 | Investors · `/investors/` | Explore the opportunity, market evidence and product, then request access. | [Investor page](dist/investors/index.html) |
-| Investor Access · `/investors/access/` | Choose an eligibility category and try the materials request with sample details. | [Access page](dist/investors/access/index.html) |
+| Investor Access · `/investors/access/` | Preview the eligibility check and leave an email for the team to follow up on a deck request. | [Access page](dist/investors/access/index.html) |
 
-The waitlist and investor forms simulate the journey in the browser. Submissions stay on the page. The Access statements are placeholders for legal review.
+The waitlist and deck request use one Google Apps Script receiver. Each form sends an email address and its audience. The receiver records the time and saves to the corresponding tab in the team's Google Sheet. A form shows success only after the receiver confirms the save. See [signup configuration](docs/working-on-the-site.md#connect-the-signup-forms) for deployment. The eligibility check stays in the browser and its statements are still under legal review.
 
 ## Run it locally
 

@@ -64,7 +64,7 @@
     }
   </script>
   <link rel="stylesheet" href="./home.css?v=56">
-  <script type="module" src="./controls.js?v=19"></script>
+  <script type="module" src="./controls.js?v=20"></script>
   <script type="module" src="./home-motion.js?v=56"></script>
   <link rel="stylesheet" href="./site-system.css">
 </head>
@@ -326,29 +326,14 @@
         <button class="dialog-close" type="button" aria-label="Close waitlist"></button>
       </div>
       <p id="waitlist-intro" class="dialog-intro">We’re opening soon. Leave your email for early access.</p>
-      <form class="waitlist-form" novalidate>
+      <form class="waitlist-form" method="post" novalidate>
         <div class="email-field">
           <label class="field">Your email
-            <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="email-error">
+            <input name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required aria-describedby="email-error">
           </label>
           <p class="field-error" id="email-error" hidden>Enter a valid email address to join the list.</p>
         </div>
-        <label class="field">
-          <span>Favourite artist <span class="field-note">(optional)</span></span>
-          <input name="artist" type="text" placeholder="Who’s on repeat?">
-        </label>
-        <fieldset aria-describedby="interest-hint">
-          <legend>What brings you here?</legend>
-          <p id="interest-hint">Pick any that fit, or skip this.</p>
-          <div class="interest-options">
-            <label class="choice"><input type="checkbox" name="interest" value="new-music"><span>Hear new music</span></label>
-            <label class="choice"><input type="checkbox" name="interest" value="live-sets"><span>Watch live sets</span></label>
-            <label class="choice"><input type="checkbox" name="interest" value="nights-out"><span>Nights out with friends</span></label>
-            <label class="choice"><input type="checkbox" name="interest" value="artist"><span>I’m an artist</span></label>
-            <label class="choice"><input type="checkbox" name="interest" value="manager"><span>I manage artists</span></label>
-          </div>
-        </fieldset>
-        <button class="button form-submit" type="submit">Join the waitlist</button>
+        <button class="button form-submit" type="submit" disabled>Join the waitlist</button>
       </form>
       <p class="form-confirmation" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>

@@ -1,3 +1,5 @@
+import { connectSignup } from './signup.js';
+
 const menu = document.querySelector('.menu');
 const menuButton = menu.querySelector('summary');
 menu.addEventListener('keydown', event => {
@@ -90,6 +92,7 @@ function runPhase(phase, complete) {
 
 function resetConfirmation() {
   clearTimeout(confirmationTimer);
+  resetSignup();
   if (!submitted) return;
   submitted = false;
   form.reset();
@@ -120,6 +123,7 @@ function releaseDialog(restorePosition = true) {
 function closeDialog() {
   if (!dialog.open || dialog.dataset.phase === 'closing') return;
   clearTimeout(confirmationTimer);
+  if (!submitted) resetSignup();
   runPhase('closing', () => {
     dialog.close();
     releaseDialog();
@@ -165,7 +169,7 @@ dialog.addEventListener('click', event => {
 dialog.addEventListener('close', () => releaseDialog());
 dialog.addEventListener('keydown', event => {
   if (event.key !== 'Tab') return;
-  const controls = [...dialog.querySelectorAll('button, input')].filter(item => item.getClientRects().length);
+  const controls = [...dialog.querySelectorAll('button, input')].filter(item => !item.disabled && item.getClientRects().length);
   const first = controls[0];
   const last = controls.at(-1);
   const active = document.activeElement;
@@ -177,19 +181,21 @@ dialog.addEventListener('keydown', event => {
   }
 });
 email.addEventListener('input', () => { if (email.validity.valid) showError(false); });
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  if (submitted || dialog.dataset.phase === 'closing') return;
-  if (!email.validity.valid) {
-    showError(true);
-    email.focus();
-    return;
+const resetSignup = connectSignup(form, 'consumer', {
+  status,
+  validate() {
+    if (submitted || dialog.dataset.phase === 'closing') return false;
+    showError(!email.validity.valid);
+    if (!email.validity.valid) email.focus();
+    return email.validity.valid;
+  },
+  onSaved() {
+    submitted = true;
+    status.textContent = 'You’re on the waitlist.';
+    form.hidden = true;
+    intro.hidden = true;
+    dismiss.focus({ preventScroll: true });
+    dialog.scrollTop = 0;
+    confirmationTimer = setTimeout(closeDialog, 2500);
   }
-  submitted = true;
-  status.textContent = 'You’re on the waitlist.';
-  form.hidden = true;
-  intro.hidden = true;
-  dismiss.focus({ preventScroll: true });
-  dialog.scrollTop = 0;
-  confirmationTimer = setTimeout(closeDialog, 2500);
 });
