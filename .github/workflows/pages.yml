@@ -19,11 +19,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+      - run: npm ci
       - run: npm run build
       - name: Check that the saved motion defaults are current
         run: git diff --exit-code -- dist/settings-defaults.js
       - run: npm run check
       - run: npm test
+      - run: npx --no-install playwright install --with-deps chromium webkit
+      - name: Test both signup forms without contacting Google
+        run: npm run test:browser
       - name: Package the website
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
