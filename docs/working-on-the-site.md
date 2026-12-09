@@ -1,5 +1,7 @@
 # Working on the ORBAL website
 
+The visual reference is version 7 of **Orbal Landing Prototype Review**, deployed 8 December from `8ed3cab7b34f566d73b02145a837174820043a61`. Open it with the original review invitation. Use the same viewport and motion setting when comparing a Figma change with the local website. [ChatGPT Sites review](https://orbal-landing-prototype-review.alexbeck.chatgpt.site/review/)
+
 ## Find the right file
 
 | Change | Start here |
@@ -11,6 +13,13 @@
 | Investor copy, figures, expanding sections or counters | [Investor HTML](../dist/investors/index.html), [styles](../dist/investors/investors.css) and [interactions](../dist/investors/investors.js) |
 | Eligibility categories, sample statements or materials request | [Access form](../dist/investors/access/index.html) and [form behaviour](../dist/investors/access/gate.js) |
 | Photography, video, fonts, icons or link previews | [Home and shared media](../dist/assets/), [Investor media](../dist/investors/assets/) and [sharing artwork](../dist/assets/site/) |
+
+## Change the Investors hero photo
+
+1. In Figma, select the photograph inside **Feathered portrait** on the Investors hero. Edit the local fill style **Photography / Investors hero**, replace its image and keep the fill mode on **Fit**. Both layouts share the style. Check the subject and feather on the [desktop hero](https://www.figma.com/design/rVIjq7qH7TKWbyX7zcDS3l?node-id=439-1259) and [phone hero](https://www.figma.com/design/rVIjq7qH7TKWbyX7zcDS3l?node-id=439-1295).
+2. Export the original photograph as WebP at 800 and 1600 pixels wide, keeping its aspect ratio. Put both files in `dist/investors/assets/`. In `dist/investors/index.html`, update the hero’s `src`, both `srcset` filenames and the larger export’s `width` and `height`. If the subject moves, set `--focus-x` and `--focus-y` on `.opening .hero-photo` in `investors.css`. The current DJ sits at 66% across and 38% down.
+3. From the company website checkout, run `npm run preview`. Check the full photograph at rest and at the end of the 20-second zoom on desktop and phone. Check **Pause**, reduced motion, the headline and the **Investor access** link. The local preview reads the website files. [Local Investors preview](http://127.0.0.1:4328/investors/)
+4. Run the [project checks](../README.md#check-a-change) locally. After design approval, push the change on a branch and open a pull request. Merge it into `main` when its checks pass. GitHub Actions checks the merged version and publishes `dist/` to GitHub Pages.
 
 ## Change the motion preset
 

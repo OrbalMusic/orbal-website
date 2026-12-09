@@ -40,11 +40,11 @@ assert.ok(!(await readdir(dist)).includes('effects'), 'Keep the offline renderer
 assert.equal(entry.match(/data-waitlist\b/g)?.length, 2);
 assert.equal(entry.match(/sf-checkmark\.svg/g)?.length, 8);
 // Original Primary-lockup-symbol paths from the Route A Welcome lockup.
-const symbols = entry.match(/<svg class="speaker-art".*?<\/svg>/s)[0];
+const symbols = await readFile(new URL('assets/speaker.svg', dist), 'utf8');
 const paths = [...symbols.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)].map(match => match[1]);
 assert.equal(createHash('sha256').update(paths.join('\n')).digest('hex'), '63360ee7bca2d48da4efd2d5c2556ec84ac44e958a1111e41fe230501e7a45e0');
 for (const ring of ['rim', 'outer', 'middle', 'centre']) {
-  assert.equal(entry.split('href="#speaker-' + ring + '"').length - 1, 3, 'Every mark uses the same speaker artwork');
+  assert.equal(entry.split('assets/speaker.svg#speaker-' + ring + '"').length - 1, 4, 'Home uses the original artwork in all four placements');
 }
 assert.ok(!/how it works/i.test(entry.split('</header>')[0]));
 assert.ok(!/amber|figma\.com\/api\/mcp\/asset/i.test(entry));
@@ -53,7 +53,10 @@ const investorPages = ['investors/index.html', 'investors/access/index.html'];
 for (const pagePath of investorPages) {
   const pageURL = new URL(pagePath, dist);
   const html = await readFile(pageURL, 'utf8');
-  const resources = [...html.matchAll(/(?:href|src|data-src|poster)="([^"#][^"]*)"/g)];
+  for (const ring of ['rim', 'outer', 'middle', 'centre']) {
+    assert.equal(html.split('assets/speaker.svg#speaker-' + ring + '"').length - 1, 2, pagePath + ' header and footer use the Home artwork');
+  }
+  const resources = [...html.matchAll(/(?:href|src|data-src|data-compact|poster)="([^"#][^"]*)"/g)];
   for (const [, reference] of resources) {
     const resource = new URL(reference, pageURL);
     const target = resource.pathname.endsWith('/') ? new URL('index.html', resource) : resource;

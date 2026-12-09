@@ -1,4 +1,4 @@
-import { createTextEntrances } from './text-entrances.js?v=43';
+import { createTextEntrances } from './text-entrances.js?v=44';
 import settings from './settings-defaults.js?v=37';
 import { authoredValues, visitValues } from './tuning-values.js?v=37';
 import { openingCues, createOpeningSequence } from './opening-sequence.js?v=56';

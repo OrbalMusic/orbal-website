@@ -16,15 +16,147 @@
     --site-margin: var(--space-l); --site-gap: var(--space-m);
   }
 }
-.site-logo {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  color: inherit; text-decoration: none; min-height: 44px;
+.hero-photo {
+  /* Home and Investors both use the Feathered portrait from Figma. */
+  --portrait-mask: radial-gradient(circle closest-side at 50% 42%,
+    #000 36%, rgb(0 0 0 / .99) 48%, rgb(0 0 0 / .93) 59%,
+    rgb(0 0 0 / .75) 70%, rgb(0 0 0 / .46) 80%,
+    rgb(0 0 0 / .19) 89%, rgb(0 0 0 / .04) 95%, transparent 100%);
+  position: absolute;
+  z-index: -1;
+  inset: 0 var(--rail, var(--site-margin)) auto auto;
+  inline-size: min(75vw, 86svh);
+  block-size: 100svh;
+  overflow: clip;
+  -webkit-mask-image: var(--portrait-mask);
+  mask-image: var(--portrait-mask);
 }
-.site-logo span {
-  width: 1.95em; aspect-ratio: 1;
-  background: url("assets/logo-inner.svg") center / 66% no-repeat, url("assets/logo-outer.svg") center / contain no-repeat;
+.hero-photo :where(picture, img, .hero-grade) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
 }
-.site-logo img { width: 3.95em; height: auto; }
+.hero-photo :is(picture, img) { transform-origin: var(--portrait-focus, center); }
+.hero-photo img { object-fit: cover; object-position: var(--portrait-focus, center); }
+.hero-grade {
+  background:
+    linear-gradient(0deg, #101012d4, #10101230 30%, transparent 60%),
+    linear-gradient(90deg, #090a1299, transparent 67%);
+}
+@media (max-width: 900px) {
+  .hero-grade { background: linear-gradient(0deg, #101012eb, #10101272 38%, transparent 69%); }
+}
+@media (max-width: 600px), (max-width: 900px) and (orientation: portrait) {
+  .hero-photo {
+    inset: clamp(18px, 7svh, 82px) 0 auto;
+    margin-inline: auto;
+    inline-size: min(100vw, 69svh);
+    block-size: auto;
+    aspect-ratio: 2244 / 2804;
+  }
+}
+[data-motion] .hero-photo picture { animation: hero-portrait 20s ease-in-out infinite alternate paused; }
+[data-motion] .hero-photo[data-drift] picture { animation-play-state: running; }
+@keyframes hero-portrait {
+  from { transform: scale(1); }
+  to { transform: scale(1.10); }
+}
+@keyframes visit-ink { from { opacity: 0; } to { opacity: 1; } }
+[data-reveal="headline"], [data-reveal="copy"] { position: relative; }
+[data-motion] [data-reveal]:is([data-entry="armed"], [data-entry="waiting"]) { opacity: 0; }
+[data-motion] [data-reveal-rows] > li:is([data-entry="armed"], [data-entry="waiting"]) { visibility: hidden; }
+[data-entry="playing"][data-reveal="copy"] {
+  -webkit-text-fill-color: transparent;
+}
+.entry-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-text-fill-color: currentColor;
+}
+.entry-ink {
+  position: absolute;
+  display: block;
+  inline-size: max-content;
+  white-space: pre;
+  text-align: start;
+}
+.entry-phrase, [data-reveal="group"]:not([data-reveal-whole]) > span { display: block; }
+.site-air {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  block-size: 100svh;
+  pointer-events: none;
+  overflow: clip;
+  mix-blend-mode: screen;
+  opacity: calc(.44 * var(--fog-gain, 1));
+}
+[data-motion] .site-air, .investors .site-air {
+  position: fixed;
+  inset: 0;
+  block-size: auto;
+  opacity: calc(var(--air-strength, .44) * var(--fog-gain, 1));
+}
+.atmosphere-loop {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transform: scale(1.045);
+}
+[data-motion] .atmosphere-loop { block-size: calc(100% + var(--fog-overhang, 0px)); }
+:where([data-motion] .site-air[data-video-blocked]) .atmosphere-loop { animation: slow-air var(--fog-fallback-cycle, 8s) ease-in-out infinite alternate; }
+@keyframes slow-air {
+  from { transform: scale(1.02) translateX(-1%); }
+  to { transform: scale(1.07) translateX(1%); }
+}
+.brand, .site-logo {
+  display: grid;
+  grid-template-columns: 29.6% 1fr;
+  gap: 7.9%;
+  align-items: center;
+  inline-size: var(--brand-width);
+  block-size: var(--brand-height);
+  text-decoration: none;
+}
+.brand-mark { position: relative; aspect-ratio: 42.84 / 39.44; }
+.brand-mark > svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.brand-word { display: block; inline-size: 100%; height: auto; }
+/* Route A speaker-pulse/render.py. Travel is the source excursion divided
+   by each ring's rest radius. The wordmark stays still. */
+.cone-centre { --excursion: .201327943; --kick-delay: 75ms; }
+.cone-middle { --excursion: .091386728; --kick-delay: 100ms; }
+.cone-outer { --excursion: .033118331; --kick-delay: 125ms; }
+.cone-surround { --excursion: .014; --kick-delay: 137.5ms; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The header waits until it is readable. The closing mark starts on first sight. */
+  [data-visit] .brand-arrival { --speaker-lead: calc(var(--arrival-hold) + .24s); }
+  :where(html:not([data-still]) :is([data-visit] .arrival-mark, .brand-arrival, .brand-closing[data-speaker-active], .site-header .site-logo)) .speaker-cone {
+    transform-origin: 50% 50%;
+    animation: speaker-kick 535.714286ms cubic-bezier(.333333333, 0, .666666667, 1)
+      calc(var(--speaker-lead, 0s) + var(--kick-delay)) 2;
+  }
+  html[data-paused] .speaker-cone { animation-play-state: paused; }
+}
+/* The master peaks 91 ms after each kick, recoils at 234 ms and rests at 348 ms. */
+@keyframes speaker-kick {
+  0%, 64.96%, 100% { transform: scale(1); }
+  16.9866667% { transform: scale(calc(1 + var(--excursion))); }
+  43.68% { transform: scale(calc(1 - .25 * var(--excursion))); }
+}
+.brand-arrival, .site-logo {
+  --brand-width: clamp(86px, 7.7vw, 112px);
+  --brand-height: 44px;
+}
+.site-logo { color: inherit; }
+@media (max-width: 900px) {
+  .brand-arrival, .site-logo { --brand-width: clamp(78px, 22vw, 92px); }
+}
 .site-footer {
   position: relative; z-index: 2; margin: 0; padding: 0 var(--site-margin);
   color: var(--primary); font: 400 var(--small)/1.35 var(--home-font); text-align: center;
@@ -38,7 +170,7 @@ body:not(.investors) > .site-footer { background: var(--ink); }
 .media-attribution p { margin-top: var(--space-xs); }
 .media-attribution summary:focus-visible,
 .site-footer a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.site-footer .site-logo { font-size: clamp(14px, 1.25vw, 18px); height: 32px; position: relative; min-height: 0; }
+.site-footer .site-logo { --brand-height: 32px; position: relative; }
 .site-footer .site-logo::after { content: ""; position: absolute; inset: -6px 0; }
 :root[data-review] {
   --gut: var(--site-gap);
