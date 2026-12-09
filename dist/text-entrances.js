@@ -57,9 +57,10 @@ function makeInkLayer(item) {
   return [...layer.querySelectorAll('.entry-ink')];
 }
 
-export function createTextEntrances(settings, tuning) {
+export function createTextEntrances(settings, tuning, { enterHero = false } = {}) {
   const items = [...document.querySelectorAll('main [data-reveal], main [data-reveal-rows] > li, main [data-handset]')].filter(node => !node.closest('.guide-stage')).map(node => ({
     node, kind: node.hasAttribute('data-handset') ? 'handset' : node.dataset.reveal || 'group', hero: !!node.closest('.hero-copy'),
+    liveLayout: !!node.closest('[data-reveal-live]'), fold: node.closest('[data-reveal-live] .fold'),
     animations: [], staggerIndex: 0,
   }));
   const byNode = new Map(items.map(item => [item.node, item]));
@@ -149,7 +150,7 @@ export function createTextEntrances(settings, tuning) {
       rise(item.rowTitle, travel + 'px', offset);
       rise(item.node.querySelector('p'), settings.effects.copy.travel * .006 + 'lh', offset + duration + readingPause * .5);
     } else if (item.node.hasAttribute('data-reveal-whole')) {
-      rise(item.node, '6px');
+      rise(item.node, '6px', item.staggerIndex * stagger);
     } else {
       const group = item.kind === 'group';
       const parts = group ? [...item.node.children] : makeInkLayer(item);
@@ -217,21 +218,29 @@ export function createTextEntrances(settings, tuning) {
       if (item.hero) {
         if (covered) {
           if (item.phase !== 'armed') finish(item, 'armed');
-        } else if (item.phase === 'armed' && y <= 1) {
-          if (item.kind === 'headline') play(item);
+        } else if ((item.phase === 'armed' || (!item.phase && enterHero)) && y <= 1) {
+          if (item.kind === 'headline' || item.node.hasAttribute('data-first')) play(item);
           else phase(item, 'waiting');
         } else if (!item.phase || item.phase === 'armed') finish(item);
         continue;
       }
-      const top = item.top - y;
+      if (item.fold?.inert) {
+        if (item.phase !== 'armed') finish(item, 'armed');
+        item.wasClosed = true;
+        continue;
+      }
+      // A pinned drawer changes position and height independently of document scroll.
+      const bounds = item.liveLayout ? item.node.getBoundingClientRect() : null;
+      const top = bounds ? bounds.top : item.top - y;
       const next = entryPhase(item.phase, top, height, {
         marker: textMarker,
-        down: y > lastScroll || textMarker > previousTextMarker,
+        down: y > lastScroll || textMarker > previousTextMarker || item.wasClosed,
         endOfPage: y >= bottom - 1,
         restore: navigating,
         jumped: jumped && item.kind !== 'handset',
-        passed: top + item.height <= 0 || (item.phase === 'waiting' && top < 0),
+        passed: top + (bounds ? bounds.height : item.height) <= 0 || (item.phase === 'waiting' && top < 0),
       });
+      item.wasClosed = false;
       if (next === item.phase) continue;
       if (next === 'playing') {
         phase(item, 'waiting');
@@ -239,6 +248,7 @@ export function createTextEntrances(settings, tuning) {
       else finish(item, next);
     }
     releaseWaiting();
+    enterHero = false;
     lastScroll = y;
     previousTextMarker = textMarker;
   }

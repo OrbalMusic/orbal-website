@@ -1,9 +1,24 @@
+import settings from '../settings-defaults.js';
+import { createTextEntrances } from '../text-entrances.js?v=44';
+
 const travel = document.querySelector('.travel');
 const stage = travel.querySelector('.stage');
 const folds = [...stage.querySelectorAll('.fold')];
 const buttons = [...stage.querySelectorAll('.tab')];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const film = document.querySelector('.film video');
+const opening = document.querySelector('.opening');
+const portrait = opening.querySelector('.hero-photo');
+const air = document.querySelector('.site-air');
+const fog = air.querySelector('video');
+const compact = matchMedia('(max-width: 900px)');
+const connection = navigator.connection;
+const entrances = createTextEntrances(settings, settings.scroll, { enterHero: !location.hash });
+let entrancesEnabled = false;
+let paused = false;
+let fogTravel = 0;
+let scrollEnd = 0;
+let openingHeight = 0;
 let bodyHeight = 0;
 let pinTop = 0;
 let active = 0;
@@ -12,7 +27,15 @@ let frame = 0;
 let distance = 0;
 let previousPosition;
 let layoutFrame = 0;
-const compact = matchMedia('(max-width: 900px)');
+
+function paintFog() {
+  const y = Math.max(0, window.scrollY);
+  // Home's opening strength gives way to its quiet reading level as the portrait leaves.
+  const progress = Math.min(1, y / Math.max(1, openingHeight));
+  air.style.setProperty('--air-strength', (.44 + (.065 - .44) * progress).toFixed(4));
+  if (motion.matches || connection?.saveData || paused) return;
+  fog.style.translate = '0 ' + (-fogTravel * Math.min(1, y / Math.max(1, scrollEnd))).toFixed(2) + 'px';
+}
 
 function paint(position) {
   if (previousPosition === position) return;
@@ -33,29 +56,32 @@ function paint(position) {
 
 function sync() {
   frame = 0;
-  if (!pinned) return;
-  const fraction = Math.max(0, Math.min(1, (pinTop - travel.getBoundingClientRect().top) / distance));
-  // Hold each story long enough to read. A short portion of each interval exchanges the two heights.
-  const phase = fraction * 2;
-  const lower = Math.floor(phase);
-  const t = Math.min(1, Math.max(0, (phase - lower - 0.32) / 0.36));
-  paint(lower + t * t * (3 - 2 * t));
+  paintFog();
+  if (pinned) {
+    const fraction = Math.max(0, Math.min(1, (pinTop - travel.getBoundingClientRect().top) / distance));
+    // Hold each story long enough to read. A short portion of each interval exchanges the two heights.
+    const phase = fraction * 2;
+    const lower = Math.floor(phase);
+    const t = Math.min(1, Math.max(0, (phase - lower - 0.32) / 0.36));
+    paint(lower + t * t * (3 - 2 * t));
+  }
+  if (entrancesEnabled) entrances.update(scrollY);
 }
 
 function schedule() {
   document.body.classList.toggle('scrolled', window.scrollY > 8);
-  if (!frame && pinned) frame = requestAnimationFrame(sync);
+  if (!frame) frame = requestAnimationFrame(sync);
 }
 
 function layout() {
   layoutFrame = 0;
   const viewport = window.visualViewport;
-  const smallHeight = parseFloat(getComputedStyle(travel, '::before').height) || innerHeight;
-  const available = Math.floor(Math.min(smallHeight, viewport?.height ?? innerHeight));
+  const available = viewport?.height ?? document.documentElement.clientHeight;
   const canPin = !motion.matches && (!viewport || viewport.scale === 1);
   pinTop = document.querySelector('.site-header').getBoundingClientRect().height;
   stage.removeAttribute('data-fitted');
   stage.style.removeProperty('--story-image-height');
+  stage.style.removeProperty('--story-body-height');
   const measureBodies = () => Math.max(...folds.map(fold => fold.firstElementChild.getBoundingClientRect().height));
   const measureHeaders = () => buttons.reduce((sum, button) => sum + button.getBoundingClientRect().height + 1, 1);
   bodyHeight = Math.ceil(measureBodies());
@@ -75,13 +101,24 @@ function layout() {
     }
     bodyHeight = Math.ceil(measureBodies());
   }
-  const stageHeight = bodyHeight + headers;
-  pinned = canPin && stageHeight + pinTop <= available;
-  travel.style.setProperty('--stage-height', stageHeight + 'px');
+  const room = available - pinTop - headers;
+  const fits = bodyHeight <= room && (!viewport || viewport.scale === 1);
+  if (fits) {
+    bodyHeight = room;
+    stage.style.setProperty('--story-body-height', bodyHeight + 'px');
+  }
+  pinned = canPin && fits;
+  travel.style.setProperty('--stage-height', (bodyHeight + headers) + 'px');
   travel.classList.toggle('pinned', pinned);
   previousPosition = undefined;
   paint(active);
-  distance = pinned ? travel.offsetHeight - stage.offsetHeight : 0;
+  distance = pinned ? travel.getBoundingClientRect().height - stage.getBoundingClientRect().height : 0;
+  openingHeight = opening.getBoundingClientRect().height;
+  scrollEnd = Math.max(0, document.documentElement.scrollHeight - available);
+  const travelPixels = scrollEnd * settings.atmosphere.fogTravel / 100;
+  fogTravel = Math.ceil(compact.matches ? Math.min(travelPixels, available * .18) : travelPixels);
+  air.style.setProperty('--fog-overhang', fogTravel + 'px');
+  if (entrancesEnabled) entrances.measure(scrollY, innerHeight);
   sync();
 }
 
@@ -94,10 +131,11 @@ buttons.forEach((button, index) => {
     if (!pinned) {
       paint(index);
       button.scrollIntoView({block: 'nearest', behavior: 'instant'});
+      scheduleLayout();
       return;
     }
     const start = window.scrollY + travel.getBoundingClientRect().top - pinTop;
-    window.scrollTo({top: start + (travel.offsetHeight - stage.offsetHeight) * index / 2, behavior: 'smooth'});
+    window.scrollTo({top: start + distance * index / 2, behavior: paused ? 'instant' : 'smooth'});
   });
 });
 addEventListener('scroll', schedule, {passive: true});
@@ -108,8 +146,7 @@ const sizeObserver = new ResizeObserver(scheduleLayout);
 for (const box of [...stage.querySelectorAll('.facts'), ...buttons, document.querySelector('.site-header')]) {
   sizeObserver.observe(box);
 }
-document.fonts.ready.then(scheduleLayout);
-layout();
+document.fonts.ready.then(() => { entrances.fontsChanged(); scheduleLayout(); });
 
 const counts = Array.from(document.querySelectorAll('.count'));
 const timers = new Map();
@@ -123,7 +160,7 @@ function settle(button) {
 
 function playCount(button) {
   settle(button);
-  if (motion.matches || document.hidden || button.closest('[inert]')) return;
+  if (motion.matches || connection?.saveData || paused || document.hidden || button.closest('[inert]')) return;
   seen.add(button);
   const values = button.dataset.frames.split('|');
   let index = 0;
@@ -147,48 +184,96 @@ for (const button of counts) {
 }
 
 const playback = document.querySelector('.playback');
-const connection = navigator.connection;
-let visible = false;
-let paused = false;
-let failed = false;
+const pagePlayback = document.querySelector('.page-playback');
+const movies = [...document.querySelectorAll('video[data-src]')];
+const failed = new Set();
+const visibleMovies = new Set();
+let portraitVisible = false;
 let playbackAttempt = 0;
 
-function updateFilm() {
+function updatePlayback() {
   const current = ++playbackAttempt;
-  const still = motion.matches || connection?.saveData;
-  playback.hidden = Boolean(still || failed);
-  playback.textContent = paused ? 'Play motion' : 'Pause motion';
-  if (still || failed || paused || !visible || document.hidden) {
-    film.pause();
-    if ((still || failed) && film.hasAttribute('src')) {
-      film.removeAttribute('src');
-      film.load();
+  const still = Boolean(motion.matches || connection?.saveData);
+  const playing = !still && !paused && !document.hidden;
+  const html = document.documentElement;
+  html.toggleAttribute('data-motion', !still);
+  html.toggleAttribute('data-paused', paused);
+  if (!playing) html.removeAttribute('data-investor-arrival');
+  if (entrancesEnabled !== playing) {
+    entrancesEnabled = playing;
+    if (playing) {
+      entrances.measure(scrollY, innerHeight);
+      entrances.update(scrollY);
+    } else {
+      entrances.disable();
+      counts.forEach(settle);
     }
-    return;
   }
-  if (!film.hasAttribute('src')) film.src = film.dataset.src;
-  film.play().catch(error => {
-    if (current !== playbackAttempt || error.name === 'AbortError') return;
-    if (error.name === 'NotAllowedError') paused = true;
-    else failed = true;
-    updateFilm();
-  });
+  portrait.toggleAttribute('data-drift', portraitVisible && playing);
+  pagePlayback.hidden = still;
+  pagePlayback.textContent = paused ? 'Play' : 'Pause';
+  pagePlayback.setAttribute('aria-label', pagePlayback.textContent + ' page motion');
+  pagePlayback.title = pagePlayback.getAttribute('aria-label');
+  playback.hidden = still || failed.has(film);
+  playback.textContent = paused ? 'Play motion' : 'Pause motion';
+  if (still) fog.style.removeProperty('translate');
+  paintFog();
+  for (const video of movies) {
+    const usePoster = still || failed.has(video) || (video === fog && settings.atmosphere.fogDensity === 0);
+    if (usePoster || !playing || (video !== fog && !visibleMovies.has(video))) {
+      video.pause();
+      if (usePoster && video.hasAttribute('src')) {
+        video.removeAttribute('data-ready');
+        video.removeAttribute('src');
+        video.load();
+      }
+      continue;
+    }
+    const src = compact.matches && video.dataset.compact ? video.dataset.compact : video.dataset.src;
+    if (video.getAttribute('src') !== src) {
+      video.removeAttribute('data-ready');
+      video.src = src;
+    }
+    video.play().catch(error => {
+      if (current !== playbackAttempt || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') paused = true;
+      else failed.add(video);
+      updatePlayback();
+    });
+  }
 }
 
-film.addEventListener('error', () => {
-  if (!film.hasAttribute('src')) return;
-  failed = true;
-  updateFilm();
+air.style.setProperty('--fog-gain', settings.atmosphere.fogDensity / 100);
+fog.defaultPlaybackRate = fog.playbackRate = settings.atmosphere.fogSpeed;
+for (const video of movies) {
+  video.addEventListener('playing', () => video.toggleAttribute('data-ready', true));
+  video.addEventListener('error', () => {
+    if (!video.hasAttribute('src')) return;
+    failed.add(video);
+    updatePlayback();
+  });
+}
+for (const button of [pagePlayback, playback]) {
+  button.addEventListener('click', () => { paused = !paused; updatePlayback(); });
+}
+const mediaObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.target === portrait) portraitVisible = entry.isIntersecting;
+    else if (entry.isIntersecting) visibleMovies.add(entry.target);
+    else visibleMovies.delete(entry.target);
+  }
+  updatePlayback();
 });
-playback.addEventListener('click', () => { paused = !paused; updateFilm(); });
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  updateFilm();
-}).observe(film);
+for (const video of movies) if (video !== fog) mediaObserver.observe(video);
+mediaObserver.observe(portrait);
+compact.addEventListener('change', updatePlayback);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) counts.forEach(settle);
-  updateFilm();
+  updatePlayback();
 });
-motion.addEventListener('change', () => { counts.forEach(settle); updateFilm(); });
-connection?.addEventListener('change', updateFilm);
+motion.addEventListener('change', () => { counts.forEach(settle); updatePlayback(); });
+connection?.addEventListener('change', updatePlayback);
+document.documentElement.toggleAttribute('data-investor-arrival', !location.hash && scrollY <= 1 && !motion.matches && !connection?.saveData);
+layout();
+updatePlayback();
 schedule();
