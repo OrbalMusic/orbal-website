@@ -1,0 +1,46 @@
+/* Shared website spaces. The mode changes composition at 900 / 901. */
+:root {
+  --space-xs: 6px; --space-s: 12px; --space-m: 20px;
+  --compact-step: clamp(0px, calc((100vw - 521px) / 313), 1px);
+  --space-l: calc(32px + 8 * var(--compact-step));
+  --space-xl: calc(60px + 24 * var(--compact-step));
+  --space-xxl: calc(96px + 16 * var(--compact-step));
+  --site-margin: calc(20px + 64 * var(--compact-step)); --site-gap: var(--space-s);
+}
+@media (min-width: 901px) {
+  :root {
+    --wide-step: clamp(0px, calc((100vw - 1024px) / 416), 1px);
+    --space-xs: 8px; --space-s: calc(12px + 4 * var(--wide-step));
+    --space-m: calc(20px + 4 * var(--wide-step)); --space-l: calc(44px + 16 * var(--wide-step));
+    --space-xl: calc(84px + 12 * var(--wide-step)); --space-xxl: calc(128px + 32 * var(--wide-step));
+    --site-margin: var(--space-l); --site-gap: var(--space-m);
+  }
+}
+.site-logo {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  color: inherit; text-decoration: none; min-height: 44px;
+}
+.site-logo span {
+  width: 1.95em; aspect-ratio: 1;
+  background: url("assets/logo-inner.svg") center / 66% no-repeat, url("assets/logo-outer.svg") center / contain no-repeat;
+}
+.site-logo img { width: 3.95em; height: auto; }
+.site-footer {
+  position: relative; z-index: 2; margin: 0; padding: 0 var(--site-margin);
+  color: var(--primary); font: 400 var(--small)/1.35 var(--home-font); text-align: center;
+}
+body:not(.investors) > .site-footer { background: var(--ink); }
+.site-footer > div { display: grid; justify-items: center; gap: var(--space-xs); padding: var(--space-xl) 0 var(--space-m); border-top: 1px solid var(--faded); }
+.site-footer p { margin: 0; }
+.site-footer a { color: inherit; }
+.media-attribution { max-width: 42rem; color: var(--secondary); text-align: center; }
+.media-attribution summary { width: max-content; max-width: 100%; margin-inline: auto; cursor: pointer; }
+.media-attribution p { margin-top: var(--space-xs); }
+.media-attribution summary:focus-visible,
+.site-footer a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.site-footer .site-logo { font-size: clamp(14px, 1.25vw, 18px); height: 32px; position: relative; min-height: 0; }
+.site-footer .site-logo::after { content: ""; position: absolute; inset: -6px 0; }
+:root[data-review] {
+  --gut: var(--site-gap);
+  --rail: max(var(--site-margin), calc((100% - var(--body-width)) / 2));
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-prototype="home-investors"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Investor access · Orbal</title>
+  <link rel="icon" href="../../favicon.ico?v=rings-2" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/site/favicon-32.png?v=rings-2">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/site/favicon.svg?v=rings-2">
+  <link rel="apple-touch-icon" sizes="152x152" href="../../assets/site/apple-touch-icon-152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="../../assets/site/apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/site/apple-touch-icon-180.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="ORBAL">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="Access the ORBAL investor eligibility review.">
+  <meta property="og:site_name" content="ORBAL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Investor access · ORBAL">
+  <meta property="og:description" content="Access the ORBAL investor eligibility review.">
+  <meta property="og:url" content="https://orbal.live/investors/access/">
+  <meta property="og:image" content="https://orbal.live/assets/site/share-access.jpg?v=9cea84bdcb">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The ORBAL logo over a smiling dancer in blue and violet club lighting.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Investor access · ORBAL">
+  <meta name="twitter:description" content="Access the ORBAL investor eligibility review.">
+  <meta name="twitter:image" content="https://orbal.live/assets/site/share-access.jpg?v=9cea84bdcb">
+  <meta name="twitter:image:alt" content="The ORBAL logo over a smiling dancer in blue and violet club lighting.">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'"><link rel="stylesheet" href="../../home-system.css"><link rel="stylesheet" href="../../site-system.css"><link rel="stylesheet" href="../investors.css"><script defer src="gate.js"></script></head><body class="access">
+<a class="skip" href="#content">Skip to content</a><header class="site-header"><div><a class="site-logo" href="../" aria-label="Orbal for investors"><span aria-hidden="true"></span><img src="../../assets/logo-word.svg" alt=""></a><a class="action" href="../#investors">Back to Orbal</a></div></header>
+<main id="content" class="band gate">
+  <div class="wrap">
+    <p class="label">Investor access</p>
+    <h1>a quick eligibility<br class="wide-break"> check.</h1>
+    <p class="line">Investor materials are shared only with people who confirm they fall into one of the categories below.</p>
+    <p class="mock">Mock-up for legal review. Text in dashed boxes is a placeholder: the exact statements and warnings must come from Jeremy. This preview stores nothing; the live version must keep a record of each signed statement.</p>
+
+    <noscript>Enable JavaScript to try the simulated eligibility check.</noscript>
+    <form id="gate" novalidate>
+      <div class="step">
+        <p class="n">Step 1 of 3</p>
+        <h2>Which describes you?</h2>
+        <div class="opts" role="radiogroup" aria-label="Investor category">
+          <label class="opt"><input type="radio" name="cat" value="hnw" required><span>Certified high net worth individual<small>Financial Promotion Order, Article 48</small></span></label>
+          <label class="opt"><input type="radio" name="cat" value="soph"><span>Self-certified sophisticated investor<small>Financial Promotion Order, Article 50A</small></span></label>
+          <label class="opt"><input type="radio" name="cat" value="pro"><span>Investment professional<small>Financial Promotion Order, Article 19</small></span></label>
+        </div>
+      </div>
+
+      <div class="step">
+        <p class="n">Step 2 of 3</p>
+        <h2>Read and sign the statement</h2>
+        <div class="slot" id="stmt" aria-live="polite">Choose a category above to see its statement.</div>
+        <div class="row2">
+          <label for="g-name">Full name<input id="g-name" placeholder="Full name" type="text" autocomplete="name" required></label>
+          <label for="g-date">Date<input id="g-date" type="date" required></label>
+        </div>
+        <label class="tick" for="g-agree"><input id="g-agree" type="checkbox" required><span>I have read the statement above and it applies to me.</span></label>
+      </div>
+
+      <div class="step">
+        <p class="n">Step 3 of 3</p>
+        <h2>Important information</h2>
+        <div class="slot">[Required indications and risk warning, in the exact prescribed wording. Covers, broadly: that this promotion has not been approved by an FCA-authorised person, and that investing may put all the money invested at risk. Wording to be supplied by Jeremy.]</div>
+        <label class="tick" for="g-warn"><input id="g-warn" type="checkbox" required><span>I have read and understood this information.</span></label>
+      </div>
+
+      <p role="alert" class="err" id="err" hidden>Please complete all three steps.</p>
+      <div><button class="action primary" type="submit" disabled>Continue</button></div>
+    </form>
+
+    <section class="area" id="area" hidden aria-labelledby="h-area">
+      <p class="label">Investor materials</p>
+      <h2 id="h-area" tabindex="-1">We're building Orbal.</h2>
+      <p class="raise">We're looking for investment to scale ahead of the 2027 festival season.</p>
+      <ul class="inside">
+        <li>The deck: problem, product, market, business model and go-to-market</li>
+        <li>The financial model</li>
+        <li>The team and what we're hiring for</li>
+      </ul>
+      <form id="req" novalidate class="step">
+        <h3>Request the deck</h3>
+        <div class="row2">
+          <label for="r-name">Name<input id="r-name" placeholder="Name" type="text" autocomplete="name" required></label>
+          <label for="r-email">Email<input id="r-email" placeholder="Email" type="email" autocomplete="email" required></label>
+        </div>
+        <div><button class="action primary" type="submit" disabled>Request the deck</button></div>
+        <p class="done" id="done" role="status" tabindex="-1" hidden>Thanks. We'll be in touch.</p>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="site-footer"><div><a class="site-logo" href="../" aria-label="Orbal for investors"><span aria-hidden="true"></span><img src="../../assets/logo-word.svg" alt=""></a><p>orbal.live</p></div></footer>
+</body></html>

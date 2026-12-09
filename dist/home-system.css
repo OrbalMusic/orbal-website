@@ -1,0 +1,92 @@
+/* Home · Foundations in Landing Page Studio. Sizes interpolate between the
+   Phone (390), Tablet (834), Laptop (1024) and Desktop (1440) specimens. */
+:root {
+  --primary: #f3f0ed;
+  --secondary: #c7c4c8;
+  --placeholder: #ada6b0;
+  --ink: #101012;
+  --raised: #242126;
+  --button: #38343a;
+  --outline: #68636a;
+  --faded: rgb(243 240 237 / 15%);
+  --home-font: "Schibsted Grotesk", sans-serif;
+
+  --type-step: clamp(0px, calc((100vw - 390px) / 444), 1px);
+  --heading-1: calc(46px + 22 * var(--type-step));
+  --heading-2: calc(44px + 12 * var(--type-step));
+  --heading-3: calc(36px + 10 * var(--type-step));
+  --heading-4: calc(30px + 8 * var(--type-step));
+  --heading-5: calc(22px + 6 * var(--type-step));
+  --body-large: calc(18px + 10 * var(--type-step));
+  --body: calc(16px + 4 * var(--type-step));
+  --small: calc(13px + var(--type-step));
+}
+@media (max-width: 389px) {
+  :root {
+    --heading-1: clamp(39px, 11.795vw, 46px);
+    --heading-2: clamp(37px, 11.282vw, 44px);
+    --heading-3: clamp(30px, 9.231vw, 36px);
+  }
+}
+@media (min-width: 834px) {
+  :root {
+    --type-step: clamp(0px, calc((100vw - 834px) / 190), 1px);
+    --heading-1: calc(68px + 6 * var(--type-step));
+    --heading-2: calc(56px + 4 * var(--type-step));
+    --heading-3: calc(46px + 2 * var(--type-step));
+    --heading-4: calc(38px - 4 * var(--type-step));
+    --heading-5: calc(28px - 4 * var(--type-step));
+    --body-large: calc(28px - 8 * var(--type-step));
+    --body: calc(20px - 4 * var(--type-step));
+    --small: 14px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --type-step: clamp(0px, calc((100vw - 1024px) / 416), 1px);
+    --heading-1: calc(74px + 30 * var(--type-step));
+    --heading-2: calc(60px + 24 * var(--type-step));
+    --heading-3: calc(48px + 20 * var(--type-step));
+    --heading-4: calc(34px + 12 * var(--type-step));
+    --heading-5: calc(24px + 8 * var(--type-step));
+    --body-large: calc(20px + 8 * var(--type-step));
+    --body: calc(16px + 4 * var(--type-step));
+  }
+}
+
+/* The same type roles apply during motion, in still mode and in the dialog. */
+.hero h1, .pocket-line, .closing h2 {
+  font: 400 var(--heading-1)/1 var(--home-font);
+  letter-spacing: -.033em;
+}
+.benefits h2, .room-copy h2, .credits h1 {
+  font: 500 var(--heading-2)/1.04 var(--home-font);
+  letter-spacing: -.031em;
+}
+.promises, .discover h2 {
+  font: 500 var(--heading-3)/1.04 var(--home-font);
+  letter-spacing: -.035em;
+}
+.audience h2, .dialog-heading h2 {
+  font: 500 var(--heading-4)/1.14 var(--home-font);
+  letter-spacing: -.02em;
+}
+.steps h3, .benefit-list h3, .credits h2 {
+  font: 500 var(--heading-5)/1.2 var(--home-font);
+  letter-spacing: -.013em;
+}
+.introduction-copy p {
+  font: 400 var(--body-large)/1.25 var(--home-font);
+  letter-spacing: -.01em;
+}
+:root, .introduction-copy, .waitlist-form .field input,
+.waitlist-form legend, .form-confirmation {
+  font: 400 var(--body)/1.4 var(--home-font);
+  letter-spacing: normal;
+}
+.header, .button, .skip, .step-number, .investor-link, .film-credit-link,
+.motion-control, .dialog-intro, .waitlist-form .field, .field-error,
+.waitlist-form fieldset p, .choice, .home-tuner {
+  font: 400 var(--small)/1.35 var(--home-font);
+  letter-spacing: normal;
+}

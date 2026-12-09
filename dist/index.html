@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-prototype="home-investors" data-review="home-investors" data-visit data-arrival>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="A global music club. Discover artists, watch live sets and find your scene.">
+  <title>orbal — your artists. your music. your people.</title>
+  <style>:root { color-scheme: dark; background: #000; }</style>
+
+  <link rel="icon" href="./favicon.ico?v=rings-2" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/site/favicon-32.png?v=rings-2">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/site/favicon.svg?v=rings-2">
+  <link rel="apple-touch-icon" sizes="152x152" href="./assets/site/apple-touch-icon-152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="./assets/site/apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/site/apple-touch-icon-180.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="ORBAL">
+  <meta property="og:site_name" content="ORBAL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ORBAL — your artists. your music. your people.">
+  <meta property="og:description" content="A global music club. Discover artists, watch live sets and find your scene.">
+  <meta property="og:url" content="https://orbal.live/">
+  <meta property="og:image" content="https://orbal.live/assets/site/share-home.jpg?v=9cea84bdcb">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The ORBAL logo over a smiling dancer in blue and violet club lighting.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ORBAL — your artists. your music. your people.">
+  <meta name="twitter:description" content="A global music club. Discover artists, watch live sets and find your scene.">
+  <meta name="twitter:image" content="https://orbal.live/assets/site/share-home.jpg?v=9cea84bdcb">
+  <meta name="twitter:image:alt" content="The ORBAL logo over a smiling dancer in blue and violet club lighting.">
+
+  <link rel="preload" href="./assets/schibstedgrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    const root = document.documentElement;
+    if (new URLSearchParams(location.search).get('still') === '1') {
+      root.removeAttribute('data-arrival');
+      root.removeAttribute('data-visit');
+      root.dataset.still = '';
+    } else {
+      // An opening in a background tab starts its visible hold when the reader arrives.
+      function syncVisit() {
+        if (root.hasAttribute('data-arrival')) root.toggleAttribute('data-visit', !document.hidden);
+      }
+      syncVisit();
+      document.addEventListener('visibilitychange', syncVisit);
+      document.addEventListener('animationend', event => {
+        if (event.animationName !== 'visit-unveil' || !event.target.matches('.arrival-shade')) return;
+        root.removeAttribute('data-arrival');
+      });
+      // Restore the curtain with the document, including a return from the back/forward cache.
+      window.addEventListener('pagehide', event => {
+        if (!event.persisted) return;
+        root.removeAttribute('data-visit');
+        root.removeAttribute('data-hero-player');
+        root.dataset.arrival = '';
+      });
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) syncVisit();
+      });
+    }
+  </script>
+  <link rel="stylesheet" href="./home.css?v=56">
+  <script type="module" src="./controls.js?v=19"></script>
+  <script type="module" src="./home-motion.js?v=56"></script>
+  <link rel="stylesheet" href="./site-system.css">
+</head>
+<body id="top">
+  <svg class="speaker-art" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="speaker-rim" viewBox="-6.63 -1.71 123.72 113.88">
+        <path d="M107.861 55.2267C107.861 84.2956 84.2956 107.861 55.2267 107.861C26.1578 107.861 2.59277 84.2956 2.59277 55.2267C2.59277 26.1578 26.1578 2.59277 55.2267 2.59277C84.2956 2.59277 107.861 26.1578 107.861 55.2267Z" fill="none" stroke="white" stroke-width="5.18572" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="speaker-outer" viewBox="-6.63 -1.71 123.72 113.88">
+        <path d="M99.009 55.2268C99.009 79.4072 79.407 99.0093 55.2266 99.0093C31.0462 99.0093 11.4441 79.4072 11.4441 55.2268C11.4441 31.0464 31.0462 11.4443 55.2266 11.4443C79.407 11.4443 99.009 31.0464 99.009 55.2268Z" fill="none" stroke="white" stroke-width="5.18572" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="speaker-middle" viewBox="-6.63 -1.71 123.72 113.88">
+        <path d="M89.6956 55.2267C89.6956 74.2634 74.2634 89.6956 55.2267 89.6956C36.1901 89.6956 20.7578 74.2634 20.7578 55.2267C20.7578 36.1901 36.1901 20.7578 55.2267 20.7578C74.2634 20.7578 89.6956 36.1901 89.6956 55.2267Z" fill="none" stroke="white" stroke-width="5.18572" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="speaker-centre" viewBox="-6.63 -1.71 123.72 113.88">
+        <path d="M79.5651 55.2267C79.5651 68.6684 68.6684 79.5651 55.2267 79.5651C41.7851 79.5651 30.8884 68.6684 30.8884 55.2267C30.8884 41.7851 41.7851 30.8884 55.2267 30.8884C68.6684 30.8884 79.5651 41.7851 79.5651 55.2267Z" fill="none" stroke="white" stroke-width="5.18572" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="arrival-shade" role="status" aria-label="Loading ORBAL">
+    <span class="brand-mark arrival-mark" aria-hidden="true">
+      <svg class="speaker-rim speaker-cone cone-surround" focusable="false"><use href="#speaker-rim"/></svg>
+      <svg class="speaker-cone cone-outer" focusable="false"><use href="#speaker-outer"/></svg>
+      <svg class="speaker-cone cone-middle" focusable="false"><use href="#speaker-middle"/></svg>
+      <svg class="speaker-cone cone-centre" focusable="false"><use href="#speaker-centre"/></svg>
+    </span>
+  </div>
+  <div class="opening-atmosphere" aria-hidden="true">
+    <div class="flight-scene">
+      <div class="flight-posters">
+        <div class="poster-outside"></div><div class="poster-violet"></div><div class="poster-interior"></div><div class="poster-green"></div>
+      </div>
+      <canvas class="flight-camera"></canvas>
+      <video class="orb-loop" muted loop playsinline preload="none" data-wide="./assets/studio/wide-orb.mp4?v=cloud1" data-phone="./assets/studio/phone-orb.mp4?v=cloud1" tabindex="-1"></video>
+    </div>
+    <div class="reading-grade"></div>
+  </div>
+  <div class="site-air" aria-hidden="true">
+    <video class="atmosphere-loop" muted loop playsinline preload="none" poster="./assets/studio/air-poster.webp?v=cloud1" data-media="./assets/studio/air.mp4?v=cloud1" tabindex="-1"></video>
+  </div>
+  <div class="scroll-position" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+  <div class="finish" aria-hidden="true"><div class="grain"></div><div class="vignette"></div></div>
+  <header class="header grid">
+      <a class="brand brand-arrival" href="#top" aria-label="ORBAL Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="speaker-rim speaker-cone cone-surround" focusable="false"><use href="#speaker-rim"/></svg>
+          <svg class="speaker-cone cone-outer" focusable="false"><use href="#speaker-outer"/></svg>
+          <svg class="speaker-cone cone-middle" focusable="false"><use href="#speaker-middle"/></svg>
+          <svg class="speaker-cone cone-centre" focusable="false"><use href="#speaker-centre"/></svg>
+        </span>
+        <img class="brand-word" src="./assets/logo-word.svg" alt="">
+      </a>
+      <div class="header-actions">
+        <nav class="desktop-nav" aria-label="Main navigation">
+
+          <a href="./investors/">Investors</a>
+        </nav>
+        <a class="button header-waitlist" href="#waitlist" data-waitlist aria-haspopup="dialog">
+          Join waitlist
+        </a>
+        <details class="menu">
+          <summary aria-label="Menu"><img src="./assets/menu.svg" alt="" width="24" height="24"></summary>
+          <nav aria-label="Mobile navigation">
+
+            <a href="./investors/">Investors</a>
+          </nav>
+        </details>
+      </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo" aria-hidden="true">
+        <picture>
+          <img src="./assets/blue-release-full-1600.webp"
+               srcset="./assets/blue-release-full-800.webp 800w, ./assets/blue-release-full-1600.webp 1600w"
+               sizes="(max-width: 600px) min(100vw, 69svh), (max-width: 900px) and (orientation: portrait) min(100vw, 69svh), min(75vw, 86svh)"
+               width="1600" height="1999" alt="" fetchpriority="high">
+        </picture>
+        <div class="hero-grade"></div>
+      </div>
+      <div class="hero-copy grid">
+        <h1 id="hero-title" data-reveal="headline" data-opening-exit>
+          <span class="entry-phrase">your artists.<br>
+            your music.<br>
+            your people.</span>
+        </h1>
+        <p data-reveal="copy" data-opening-exit>A global music club. Discover artists, watch live sets and find your scene.</p>
+      </div>
+    </section>
+    <div class="opening">
+      <div class="opening-still" aria-hidden="true">
+        <picture class="still-outside">
+          <source media="(max-width: 900px)" srcset="./assets/studio/phone-outside.webp?v=cloud1">
+          <img src="./assets/studio/wide-outside.webp?v=cloud1" alt="" loading="lazy" decoding="async">
+        </picture>
+        <picture class="still-violet">
+          <source media="(max-width: 900px)" srcset="./assets/entry/phone-interior.webp?v=35">
+          <img src="./assets/entry/wide-interior.webp?v=35" alt="" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="story">
+        <div class="story-stage">
+          <section class="introduction grid" aria-label="Meet Orbal">
+            <div class="introduction-cue">
+              <div class="introduction-copy">
+                <p data-beat="meet"><span class="story-phrase">Meet orbal, a global music club built around the artists you love.</span></p>
+              </div>
+            </div>
+            <div class="promise-atmosphere" aria-hidden="true"></div>
+            <div class="promise-copy">
+              <ul class="promises">
+                <li data-beat="music"><span class="story-phrase">hear new <br>music first.</span></li>
+                <li data-beat="live"><span class="story-phrase">watch live sets <br>with the crowd.</span></li>
+                <li data-beat="friends"><span class="story-phrase">and plan nights out <br>with your friends.</span></li>
+              </ul>
+              <p id="orbal-title" class="pocket-line" data-beat="pocket"><span class="story-phrase">your music scene,<br>in your pocket.</span></p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="discover grid" id="discover" aria-labelledby="discover-title">
+        <div class="guide-track">
+          <div class="guide-stage grid">
+            <h2 id="discover-title" data-reveal="headline" data-marker=".90"><span class="entry-phrase">how it works</span></h2>
+            <ol class="steps" data-reveal-rows>
+              <li><span class="step-number" aria-hidden="true">01</span><div><h3>Find your scene</h3><p>See who’s playing, follow your artists, add your friends.</p></div><span class="divider divider-row" aria-hidden="true"></span></li>
+              <li><span class="step-number" aria-hidden="true">02</span><div><h3>Join the room</h3><p>Experience it live with everyone tuned in.</p></div><span class="divider divider-row" aria-hidden="true"></span></li>
+              <li><span class="step-number" aria-hidden="true">03</span><div><h3>Join the orb</h3><p>Unreleased tunes, demos and members-only sets, straight from the artists you love.</p></div><span class="divider divider-row" aria-hidden="true"></span></li>
+              <li><span class="step-number" aria-hidden="true">04</span><div><h3>Do it together</h3><p>See which friends are going, what they’re playing and share the night together.</p></div><span class="divider divider-row" aria-hidden="true"></span></li>
+            </ol>
+          </div>
+          <div class="guide-runway" aria-hidden="true"></div>
+        </div>
+        <figure id="discover-screen" class="phone-stage discover-stage" aria-label="ORBAL Discover previews SURIGANX at La Casa Invisible and Myd at Noisy Naples Fest">
+          <div class="handset-body">
+            <picture class="handset-art" aria-hidden="true">
+              <source media="(max-width: 900px)" srcset="./assets/discover-mobile.webp">
+              <img src="./assets/discover-wide.webp" alt="" loading="lazy" decoding="async">
+            </picture>
+            <div class="screen-insert" aria-hidden="true">
+              <video class="handset-film" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-media="./assets/handsets/discover-ui.mp4"></video>
+            </div>
+          </div>
+        </figure>
+        <div class="opening-still discover-still" aria-hidden="true">
+          <picture class="still-green">
+            <source media="(max-width: 900px)" srcset="./assets/studio/phone-green.webp?v=cloud1">
+            <img src="./assets/studio/wide-green.webp?v=cloud1" alt="" loading="eager" decoding="async">
+          </picture>
+        </div>
+      </section>
+    </div>
+
+    <section class="benefits grid" id="benefits" aria-labelledby="benefits-title">
+      <span class="divider" aria-hidden="true"></span>
+      <h2 id="benefits-title" data-reveal="headline"><span class="entry-phrase">get closer than a follower ever could</span></h2>
+      <ul class="benefit-list" data-reveal-rows>
+        <li><img src="./assets/bell.png" alt=""><div><h3>never miss a beat.</h3><p>Every show, drop and live from your artists reaches you.</p></div><span class="divider divider-row" aria-hidden="true"></span></li>
+        <li><img src="./assets/people.png" alt=""><div><h3>find your people.</h3><p>A crowd that loves what you love, wherever you are.</p></div><span class="divider divider-row" aria-hidden="true"></span></li>
+        <li><img src="./assets/note.png" alt=""><div><h3>love your music more.</h3><p>Hear it live, hear it first, and hear it with your people.</p></div><span class="divider divider-row" aria-hidden="true"></span><span class="divider divider-row divider-end" aria-hidden="true"></span></li>
+      </ul>
+    </section>
+
+    <section class="room" aria-labelledby="room-title">
+      <picture class="room-art" aria-hidden="true">
+        <source media="(max-width: 900px)" srcset="./assets/room-phone.webp">
+        <img src="./assets/room-desktop.webp" alt="" loading="lazy" decoding="async">
+      </picture>
+      <div class="room-copy grid">
+        <h2 id="room-title" data-reveal="headline"><span class="entry-phrase">built by the scene,<br>for the scene.</span></h2>
+        <p data-reveal="copy">For the artists who make it, the venues that hold it and the fans who carry it.</p>
+      </div>
+    </section>
+
+    <div class="audiences">
+      <article class="audience audience-artists grid" id="artists" aria-labelledby="artists-title">
+        <span class="divider" aria-hidden="true"></span>
+        <h2 id="artists-title" data-reveal="headline"><span class="entry-phrase">for artists</span></h2>
+        <figure><div class="photo-window"><img src="./assets/artist-dj-monochrome.webp?v=49" alt="" loading="lazy" decoding="async"></div></figure>
+        <div class="audience-copy">
+          <p class="audience-intro" data-reveal="copy">A home for your music, with fair treatment as a starting point.</p>
+          <ul class="plans" data-reveal="group" data-after=".audience-intro">
+            <li><img src="./assets/sf-checkmark.svg" alt="" width="11" height="11"><span>Build your artist page</span></li>
+            <li><img src="./assets/sf-checkmark.svg" alt="" width="11" height="11"><span>Go live directly to fans</span></li>
+            <li><img src="./assets/sf-checkmark.svg" alt="" width="11" height="11"><span>Release tracks, demos and members-only sets</span></li>
+            <li><img src="./assets/sf-checkmark.svg" alt="" width="11" height="11"><span>Build a following and connect with members</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="audience audience-venues grid" id="venues" aria-labelledby="venues-title">
+        <span class="divider" aria-hidden="true"></span>
+        <h2 id="venues-title" data-reveal="headline"><span class="entry-phrase">for managers</span></h2>
+        <figure><div class="photo-window"><img src="./assets/venue-one-flash.webp" alt="" loading="lazy" decoding="async"></div></figure>
+        <div class="audience-copy">
+          <p class="audience-intro" data-reveal="copy">We’re designing tools for artist teams and exploring support for venues and live nights.</p>
+          <ul class="plans" data-reveal="group" data-after=".audience-intro">
+            <li><img src="./assets/sf-checkmark.svg" alt="" width="11" height="11"><span>Set up and manage your roster</span></li>
+            <li><img src="./assets/sf-checkmark.svg" alt="" width="11" height="11"><span>Find superfans and track release performance</span></li>
+            <li><img src="./assets/sf-checkmark.svg" alt="" width="11" height="11"><span>Schedule content and releases</span></li>
+            <li><img src="./assets/sf-checkmark.svg" alt="" width="11" height="11"><span>Plan promotions and offers</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <section class="live" id="live" aria-label="ORBAL Live and early access">
+      <div class="ruby-field" aria-hidden="true">
+        <img src="./assets/studio/ruby-poster.webp" alt="" loading="lazy" decoding="async">
+        <video muted loop playsinline preload="none" data-media="./assets/studio/ruby.mp4" tabindex="-1"></video>
+        <canvas width="560" height="350"></canvas>
+      </div>
+      <figure id="live-screen" class="phone-stage live-stage" data-handset aria-label="Priya sends a flame reaction during Myd’s set at Noisy Naples Fest on ORBAL Live">
+        <div class="handset-body">
+          <picture class="handset-art" aria-hidden="true">
+            <source media="(max-width: 900px)" srcset="./assets/live-mobile.webp">
+            <img src="./assets/live-wide.webp" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div class="screen-insert" aria-hidden="true">
+            <video class="handset-film" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" data-media="./assets/handsets/live-ui.mp4"></video>
+          </div>
+        </div>
+      </figure>
+      <div class="closing" id="waitlist" aria-labelledby="closing-title">
+        <a class="brand brand-closing" data-reveal="group" data-first data-reveal-whole href="#top" aria-label="ORBAL Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="speaker-rim speaker-cone cone-surround" focusable="false"><use href="#speaker-rim"/></svg>
+            <svg class="speaker-cone cone-outer" focusable="false"><use href="#speaker-outer"/></svg>
+            <svg class="speaker-cone cone-middle" focusable="false"><use href="#speaker-middle"/></svg>
+            <svg class="speaker-cone cone-centre" focusable="false"><use href="#speaker-centre"/></svg>
+          </span>
+          <img class="brand-word" src="./assets/logo-word.svg" alt="">
+        </a>
+        <h2 id="closing-title" data-reveal="headline"><span class="entry-phrase">come inside.</span></h2>
+        <p data-reveal="copy">We’re opening soon. Get early access, and tell us who you want to hear first.</p>
+        <div class="closing-actions">
+          <button class="button closing-waitlist" type="button" data-waitlist aria-haspopup="dialog" data-reveal="group" data-after="p" data-reveal-whole>Get on the waitlist</button>
+          <a class="investor-link" data-reveal="group" data-after="p" data-reveal-whole href="./investors/">For investors</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div><a class="site-logo" href="#top" aria-label="Orbal Home"><span aria-hidden="true"></span><img src="./assets/logo-word.svg" alt=""></a><p>orbal.live</p><details class="media-attribution" data-orbal="media-attribution">
+      <summary>Media attribution</summary>
+      <p><a href="https://video.patiosocial.es/videos/watch/627c3ef0-829a-415c-bf7d-d62987d912ca">SURIGANX at La Casa Invisible</a>, recorded by La Casa Invisible.<br>
+        <a href="https://videos.gianmarco.gg/videos/watch/020b2120-bdd9-4b16-b63b-28af3194bacc">Myd at Noisy Naples Fest</a>, recorded by Gianmarco Gargiulo.</p>
+      <p>Muted, cropped and looped excerpts. Originals and adaptations: <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </details></div></footer>
+
+  <button class="motion-control" type="button" hidden>Pause motion</button>
+  <dialog class="waitlist-dialog" aria-labelledby="waitlist-title" aria-describedby="waitlist-intro">
+    <div class="dialog-body">
+      <div class="dialog-heading">
+        <h2 id="waitlist-title" tabindex="-1" autofocus>join the club.</h2>
+        <button class="dialog-close" type="button" aria-label="Close waitlist"></button>
+      </div>
+      <p id="waitlist-intro" class="dialog-intro">We’re opening soon. Leave your email for early access.</p>
+      <form class="waitlist-form" novalidate>
+        <div class="email-field">
+          <label class="field">Your email
+            <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="email-error">
+          </label>
+          <p class="field-error" id="email-error" hidden>Enter a valid email address to join the list.</p>
+        </div>
+        <label class="field">
+          <span>Favourite artist <span class="field-note">(optional)</span></span>
+          <input name="artist" type="text" placeholder="Who’s on repeat?">
+        </label>
+        <fieldset aria-describedby="interest-hint">
+          <legend>What brings you here?</legend>
+          <p id="interest-hint">Pick any that fit, or skip this.</p>
+          <div class="interest-options">
+            <label class="choice"><input type="checkbox" name="interest" value="new-music"><span>Hear new music</span></label>
+            <label class="choice"><input type="checkbox" name="interest" value="live-sets"><span>Watch live sets</span></label>
+            <label class="choice"><input type="checkbox" name="interest" value="nights-out"><span>Nights out with friends</span></label>
+            <label class="choice"><input type="checkbox" name="interest" value="artist"><span>I’m an artist</span></label>
+            <label class="choice"><input type="checkbox" name="interest" value="manager"><span>I manage artists</span></label>
+          </div>
+        </fieldset>
+        <button class="button form-submit" type="submit">Join the waitlist</button>
+      </form>
+      <p class="form-confirmation" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </dialog>
+</body>
+</html>

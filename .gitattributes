@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ico binary
+*.jpg binary
+*.mp4 binary
+*.png binary
+*.ttf binary
+*.webp binary
