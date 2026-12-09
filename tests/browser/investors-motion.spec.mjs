@@ -89,22 +89,25 @@ test('the Investors portrait and foreground fog play, pause and respect reduced 
 });
 
 test('a failed fog movie uses the still and leaves the Solution film playable', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  // Some WebKit ports fetch media through the native player. Give it a real missing URL.
-  await page.route('**/investors/', async route => {
-    const response = await route.fetch();
-    const body = (await response.text()).replace(/(class="atmosphere-loop"[^>]*data-src=")[^"]+/, '$1missing-fog.mp4');
-    await route.fulfill({ response, body });
-  });
-  await page.addInitScript(() => {
-    window.fogLoadFailed = false;
-    document.addEventListener('error', event => {
-      if (event.target.matches?.('.site-air video') && event.target.error) window.fogLoadFailed = true;
-    }, true);
-  });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/investors/');
-  await page.waitForFunction(() => window.fogLoadFailed);
   const fog = page.locator('.site-air video');
+  const missing = '/investors/missing-fog.mp4';
+  expect((await page.request.get(missing)).status()).toBe(404);
+  await expect(page.locator('#story-community')).toHaveAttribute('aria-hidden', 'false');
+  await fog.evaluate((video, url) => {
+    video.dataset.src = url;
+    // The player can reject play() before it dispatches a media error. Observe the failed source being released.
+    const observer = new MutationObserver(records => {
+      if (records.some(record => record.oldValue === url) && !video.hasAttribute('src')) {
+        window.missingFogReleased = true;
+        observer.disconnect();
+      }
+    });
+    observer.observe(video, { attributes: true, attributeFilter: ['src'], attributeOldValue: true });
+  }, missing);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(() => page.evaluate(() => Boolean(window.missingFogReleased))).toBe(true);
   await expect(fog).not.toHaveAttribute('src');
   await expect(fog).toHaveAttribute('poster', /air-poster\.webp/);
   const ruby = page.locator('.film video');
