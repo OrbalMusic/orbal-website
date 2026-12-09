@@ -36,11 +36,25 @@ test('chapters use Home’s entrance cue and Pause keeps new content readable', 
   await expect(page.locator('#headline')).toHaveAttribute('data-entry', 'settled');
   const title = page.locator('#opportunity-title');
   await expect(title).toHaveAttribute('data-entry', 'armed');
-  await title.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * 1.1, behavior: 'instant' }));
+  await title.evaluate(async el => {
+    scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * 1.1, behavior: 'instant' });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
   await expect(title).toHaveAttribute('data-entry', 'armed');
-  await title.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * .89, behavior: 'instant' }));
-  await expect(title).toHaveAttribute('data-entry', 'playing');
-  await expect(title).toHaveAttribute('data-entry', 'settled');
+  // Record the short playing phase even if it falls between two Playwright polls.
+  const phases = await title.evaluate(el => new Promise(resolve => {
+    const changes = [];
+    const observer = new MutationObserver(records => {
+      changes.push(...records.map(record => record.oldValue));
+      if (el.dataset.entry === 'settled') {
+        observer.disconnect();
+        resolve(changes);
+      }
+    });
+    observer.observe(el, { attributes: true, attributeFilter: ['data-entry'], attributeOldValue: true });
+    scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * .89, behavior: 'instant' });
+  }));
+  expect(phases).toContain('playing');
   await page.getByRole('button', { name: 'Pause page motion' }).click();
   await expect(page.locator('main [data-entry="armed"], main [data-entry="waiting"]')).toHaveCount(0);
   const request = page.getByRole('link', { name: 'Request access', exact: true });
