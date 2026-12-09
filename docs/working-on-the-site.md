@@ -21,7 +21,7 @@
 
 ## Review a change
 
-Run the three checks in the [README](../README.md#check-a-change). For a visual change, include the affected route, viewport and a short before-and-after capture in the pull request.
+Run the checks in the [README](../README.md#check-a-change). For a visual change, include the affected route, viewport and a short before-and-after capture in the pull request. Manual submissions from the local preview use the live receiver. Use a reserved `@example.com` address and remove only the rows you verified belong to your test.
 
 - **Home** — Open the waitlist, tab through it, close it with Escape and check that focus returns to the opener. Check both handset loops and the media attribution in the footer.
 - **Investors** — Move forwards and backwards through the opportunity section. Follow **Request access** to the Access page.
@@ -36,6 +36,33 @@ The private team spreadsheet has two tabs, `Consumers` and `Investors`. Keep `Re
 3. After a script change, choose **Deploy → Manage deployments**, edit the existing web app and select a new version. Keep **Execute as me** and **Anyone** so visitors can submit without signing in. The spreadsheet keeps its own access permissions.
 4. The public `/exec` URL in [signup.js](../dist/signup.js) stays the same when you update that deployment. Change it only if you replace the deployment.
 5. From the website, submit a reserved test email through both forms. Check for one timestamped row in each tab. Submit a duplicate, check that the row counts stay the same, then remove the test entries. With the network disconnected, both forms should keep the email available for retry.
+
+## Roll back a release
+
+GitHub Pages serves the website. Google Apps Script runs the signup receiver. Each has a separate release history. The first verified pair is website commit [`7a1d5c1`](https://github.com/OrbalMusic/orbal-website/commit/7a1d5c1345f98cebdb67e93f8a4ce9aa0a689b05) and Apps Script **version 1** on 9 December 2026. Earlier website commit `8433aa7` only simulated signup success. For each receiver release, record the tested website commit, Apps Script version and test result in its pull request. Keep the current `/exec` deployment URL.
+
+### Restore the website
+
+1. Find the change that caused the problem in GitHub. For a merged pull request, choose **Revert** on its page and open the resulting rollback pull request. For a squash or single commit, the equivalent commands below start from the current shared version. Replace `COMMIT_TO_REVERT` with that commit's SHA. A merge commit requires checking its first parent and using `git revert -m 1` with its SHA.
+2. Review the rollback diff, preview the affected route and run the [release checks](../README.md#check-a-change). Merge the rollback pull request after `check` passes. Existing signups stay in the Sheet.
+3. Verify that both **check** and **deploy** succeeded on the rollback commit. Open the published page in a signed-out browser. If the change involved signup, complete the live check below. [Pages runs](https://github.com/OrbalMusic/orbal-website/actions/workflows/pages.yml)
+
+```sh
+git fetch origin
+git switch -c restore/website-change origin/main
+git revert COMMIT_TO_REVERT
+git push -u origin HEAD
+```
+
+### Restore the Google signup receiver
+
+1. In the owner's Apps Script dashboard, open **ORBAL website signup receiver**. Under **Deploy → Manage deployments**, select the active web app whose `/exec` URL matches [signup.js](../dist/signup.js). Record its current version so you can return to it.
+2. Edit that same deployment. Select the previously verified numbered **Version** and choose **Deploy**. Keeping the same deployment preserves the URL used by both forms. Check the active version, execution identity and public submission access. The `SIGNUP_SHEET_ID` script property and the spreadsheet are separate from the version. If the destination changed, verify that property against the intended private Sheet.
+3. Complete the live check below. If the repository's [Code.gs](../google-apps-script/Code.gs) or the Apps Script editor still contains the faulty change, restore the verified source in the editor and reconcile the repository through a pull request before the next release. Record the version actually serving traffic. [Google deployment guide](https://developers.google.com/apps-script/concepts/deployments)
+
+### Verify live signup after a rollback
+
+From a signed-out browser, open the published Home page and submit a unique reserved test email. Follow **Request access** from Investors, complete the sample eligibility steps and submit a second test email. Check the confirmation on each page and the UTC timestamp and address in its **Consumers** or **Investors** tab. Submit each again and confirm there is one row per address in each intended tab. Remove only those two verified test rows. If a request fails, the address should remain available for retry. Once DNS is connected, do this on `https://orbal.live` and check the `www` redirect as well.
 
 ## Media and publishing
 

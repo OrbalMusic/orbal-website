@@ -1,5 +1,6 @@
 .studio-bake/
 node_modules/
+test-results/
 __pycache__/
 *.pyc
 .DS_Store

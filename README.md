@@ -18,7 +18,7 @@ The waitlist and deck request use one Google Apps Script receiver. Each form sen
 
 ## Run it locally
 
-Use Node.js 24 and npm. The preview, build and checks use Node’s standard library and run directly from a fresh checkout.
+Use Node.js 24 and npm. The preview and build run directly from a fresh checkout.
 
 ```sh
 npm run preview
@@ -28,12 +28,20 @@ Open [Home](http://127.0.0.1:4328/), [Investors](http://127.0.0.1:4328/investors
 
 ## Check a change
 
+Install the test dependencies and browsers once after cloning, and again when the lockfile changes.
+
+```sh
+npm ci
+npx --no-install playwright install chromium webkit
+```
+
 ```sh
 npm run build
 npm run check
 npm test
+npm run test:browser
 ```
 
-The build regenerates the browser’s motion defaults from the saved preset. The checks cover page assets, scripts and navigation. The tests cover scroll timing, camera movement and lighting.
+The build regenerates the motion defaults from the saved preset. The checks cover assets, scripts and navigation. Unit tests cover motion and signup handling. Browser tests exercise the fan waitlist and investor request in desktop Chromium and phone-size WebKit. They simulate Google responses, including a failed save and a retry.
 
-GitHub runs these checks on pull requests and pushes to `main`. When the checks pass on `main`, GitHub Pages publishes the files in `dist/`. The local preview uses the same directory. The site's custom domain is [orbal.live](https://orbal.live/).
+Open a pull request to change `main`. GitHub requires its `check` job to pass against the current base before merge. The same checks run again on `main` before GitHub Pages publishes `dist/`. [Release and rollback instructions](docs/working-on-the-site.md#roll-back-a-release)
