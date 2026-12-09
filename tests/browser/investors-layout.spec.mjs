@@ -60,7 +60,9 @@ test('the green and Ruby backgrounds play in view and fall back to fitted poster
   await expect.poll(() => green.evaluate(v => !v.paused && v.currentTime > .1)).toBe(true);
   const compact = await page.evaluate(() => matchMedia('(max-width: 900px)').matches);
   await expect(green).toHaveAttribute('src', compact ? /green-phone\.mp4$/ : /green-wide\.mp4$/);
-  await ruby.scrollIntoViewIfNeeded();
+  await page.locator('.invitation-body').scrollIntoViewIfNeeded();
+  await expect(ruby).toHaveAttribute('src', /ruby\.mp4$/);
+  await expect(ruby).toHaveAttribute('data-ready', '');
   await expect.poll(() => ruby.evaluate(v => !v.paused && v.currentTime > .1)).toBe(true);
   await expect.poll(() => green.evaluate(v => v.paused)).toBe(true);
   await page.getByRole('button', { name: 'Pause page motion' }).click();
@@ -72,4 +74,5 @@ test('the green and Ruby backgrounds play in view and fall back to fitted poster
   await expect(ruby).not.toHaveAttribute('src');
   await expect(green).not.toHaveAttribute('src');
   await expect(page.locator('.invitation .light-frame img')).toHaveCSS('object-fit', 'contain');
+  await expect(page.locator('.invitation .light-frame img')).toBeVisible();
 });
