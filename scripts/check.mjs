@@ -63,14 +63,22 @@ for (const pagePath of investorPages) {
     assert.ok((await stat(target)).isFile(), pagePath + ' references ' + reference);
   }
 }
-for (const path of ['site-system.css', 'investors/investors.css']) {
+const unsubscribePage = 'unsubscribe/index.html';
+const unsubscribeURL = new URL(unsubscribePage, dist);
+const unsubscribe = await readFile(unsubscribeURL, 'utf8');
+for (const [, reference] of unsubscribe.matchAll(/(?:href|src)="([^"#][^"]*)"/g)) {
+  const resource = new URL(reference, unsubscribeURL);
+  const target = resource.pathname.endsWith('/') ? new URL('index.html', resource) : resource;
+  assert.ok((await stat(target)).isFile(), unsubscribePage + ' references ' + reference);
+}
+for (const path of ['site-system.css', 'investors/investors.css', 'unsubscribe/unsubscribe.css']) {
   const cssURL = new URL(path, dist);
   const css = await readFile(cssURL, 'utf8');
   for (const [, reference] of css.matchAll(/url\("([^"]+)"\)/g)) {
     assert.ok((await stat(new URL(reference, cssURL))).isFile(), path + ' references ' + reference);
   }
 }
-for (const path of ['investors/investors.js', 'investors/access/gate.js']) {
+for (const path of ['investors/investors.js', 'investors/access/gate.js', 'unsubscribe/unsubscribe.js']) {
   assert.equal(spawnSync(process.execPath, ['--check', fileURLToPath(new URL(path, dist))]).status, 0, path);
 }
 const investors = await readFile(new URL(investorPages[0], dist), 'utf8');

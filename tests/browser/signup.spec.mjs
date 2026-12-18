@@ -80,3 +80,47 @@ for (const signup of forms) {
     expect(errors).toEqual([]);
   });
 }
+
+test('unsubscribe page validates, reports missing email and confirms removal', async ({ page, context, baseURL }) => {
+  await page.addInitScript(() => {
+    window.ORBAL_UNSUBSCRIBE_ENDPOINT = 'https://script.google.com/macros/s/test-unsubscribe/exec';
+  });
+
+  const submissions = [];
+  await context.route('**/*', async route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.origin === baseURL && ['GET', 'HEAD'].includes(request.method())) return route.continue();
+    if (request.method() !== 'POST') return route.abort();
+    submissions.push(new URLSearchParams(request.postData()).get('email'));
+    const email = submissions.at(-1);
+    if (email === 'missing@example.com') {
+      return route.fulfill({ json: { status: 'not_found', message: 'We couldn’t find that email address on our mailing list.' } });
+    }
+    return route.fulfill({ json: { status: 'saved', message: 'You have successfully unsubscribed.' } });
+  });
+
+  await page.goto('/unsubscribe/');
+  const form = page.locator('#unsubscribe-form');
+  const input = page.locator('#unsubscribe-email');
+  const submit = form.getByRole('button');
+  await expect(form).toBeVisible();
+  await expect(page.locator('#unsubscribe-title')).toHaveText('Unsubscribe');
+
+  await input.fill('invalid');
+  await submit.click();
+  await expect(page.locator('#unsubscribe-title')).toHaveText('Please try again');
+  await expect(page.locator('#unsubscribe-message')).toHaveText('Enter a valid email address.');
+  expect(submissions).toHaveLength(0);
+
+  await input.fill('missing@example.com');
+  await submit.click();
+  await expect(page.locator('#unsubscribe-message')).toHaveText('We couldn’t find that email address on our mailing list.');
+  await expect(input).toHaveValue('missing@example.com');
+
+  await input.fill('member@example.com');
+  await submit.click();
+  await expect(page.locator('#unsubscribe-title')).toHaveText('You have successfully unsubscribed');
+  await expect(form).toBeHidden();
+  expect(submissions).toEqual(['missing@example.com', 'member@example.com']);
+});
