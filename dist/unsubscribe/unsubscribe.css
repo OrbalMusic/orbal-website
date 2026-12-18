@@ -1,0 +1,133 @@
+@import url("../home-system.css");
+
+body {
+  min-block-size: 100svh;
+  background: var(--ink);
+  color: var(--primary);
+  font-family: var(--home-font);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.unsubscribe-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: clamp(18px, 3svh, 28px) var(--site-margin, 20px);
+}
+
+.unsubscribe-header .site-logo {
+  --brand-width: clamp(78px, 22vw, 112px);
+  --brand-height: 44px;
+}
+
+.unsubscribe-main {
+  min-block-size: 100svh;
+  display: grid;
+  place-items: center;
+  padding: calc(72px + env(safe-area-inset-top)) var(--site-margin, 20px)
+    calc(24px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.unsubscribe-panel {
+  width: min(100%, 560px);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-s, 12px);
+}
+
+.unsubscribe-panel h1 {
+  max-width: 12em;
+  font: 500 var(--heading-4)/1.14 var(--home-font);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.unsubscribe-panel h1:focus {
+  outline: none;
+}
+
+.unsubscribe-message {
+  min-block-size: 1.4em;
+  max-width: 38ch;
+  color: var(--secondary);
+  font: 400 var(--small)/1.35 var(--home-font);
+}
+
+.unsubscribe-form {
+  width: min(100%, 420px);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-m, 20px);
+  margin-block-start: var(--space-s, 12px);
+  text-align: start;
+}
+
+.unsubscribe-field {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  color: var(--primary);
+  font: 400 var(--small)/1.35 var(--home-font);
+}
+
+.unsubscribe-field input {
+  width: 100%;
+  min-block-size: 50px;
+  padding: 5px 0 8px;
+  border: 0;
+  border-block-end: 1px solid var(--outline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--primary);
+  caret-color: var(--primary);
+  font: 400 var(--body)/1.4 var(--home-font);
+  text-align: center;
+}
+
+.unsubscribe-field input::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+.unsubscribe-field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 1px var(--primary);
+}
+
+.unsubscribe-field input[aria-invalid="true"] {
+  border-color: var(--primary);
+  box-shadow: 0 1px var(--primary);
+}
+
+.unsubscribe-submit {
+  min-block-size: 44px;
+  padding-inline: 24px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--ink);
+  font: 400 var(--small)/1.35 var(--home-font);
+}
+
+.unsubscribe-submit:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.unsubscribe-submit:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .unsubscribe-submit:hover:not(:disabled) {
+    background: white;
+  }
+}

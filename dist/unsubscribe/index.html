@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101012">
+  <meta name="unsubscribe-endpoint" content="https://script.google.com/macros/s/AKfycbz_4PF7RDr_8NIKrUWQZjjOBL4HdBGJxrfmSNdjf2j031B0l5TEpv6FsSGkaeiHJ3NV/exec">
+  <meta name="description" content="Unsubscribe from ORBAL emails.">
+  <title>Unsubscribe · ORBAL</title>
+  <link rel="icon" href="../favicon.ico?v=rings-2" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/site/favicon-32.png?v=rings-2">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/site/favicon.svg?v=rings-2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/site/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="../home-system.css">
+  <link rel="stylesheet" href="../site-system.css?v=5">
+  <link rel="stylesheet" href="./unsubscribe.css">
+  <script type="module" src="./unsubscribe.js"></script>
+</head>
+<body>
+  <header class="unsubscribe-header">
+    <a class="site-logo" href="../" aria-label="ORBAL home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="speaker-rim speaker-cone cone-surround" focusable="false"><use href="../assets/speaker.svg#speaker-rim"/></svg>
+        <svg class="speaker-cone cone-outer" focusable="false"><use href="../assets/speaker.svg#speaker-outer"/></svg>
+        <svg class="speaker-cone cone-middle" focusable="false"><use href="../assets/speaker.svg#speaker-middle"/></svg>
+        <svg class="speaker-cone cone-centre" focusable="false"><use href="../assets/speaker.svg#speaker-centre"/></svg>
+      </span>
+      <img class="brand-word" src="../assets/logo-word.svg" alt="">
+    </a>
+  </header>
+
+  <main id="content" class="unsubscribe-main">
+    <section class="unsubscribe-panel" aria-labelledby="unsubscribe-title">
+      <h1 id="unsubscribe-title" tabindex="-1">You have successfully unsubscribed</h1>
+      <p id="unsubscribe-message" class="unsubscribe-message" role="status" aria-live="polite"></p>
+
+      <form id="unsubscribe-form" class="unsubscribe-form" method="post" novalidate hidden>
+        <label class="unsubscribe-field" for="unsubscribe-email">Email address
+          <input id="unsubscribe-email" name="email" type="email" placeholder="you@example.com"
+            autocomplete="email" maxlength="254" required aria-describedby="unsubscribe-message">
+        </label>
+        <button class="unsubscribe-submit" type="submit" disabled>Unsubscribe</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
