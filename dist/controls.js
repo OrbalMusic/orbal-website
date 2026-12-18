@@ -7,9 +7,9 @@ menu.addEventListener('keydown', event => {
   menu.open = false;
   menuButton.focus();
 });
-menu.querySelector('nav').addEventListener('click', event => {
-  if (event.target.closest('a')) menu.open = false;
-});
+// menu.querySelector('nav').addEventListener('click', event => {
+//   if (event.target.closest('a')) menu.open = false;
+// });
 document.addEventListener('pointerdown', event => {
   if (menu.open && !menu.contains(event.target)) menu.open = false;
 });
